@@ -58,20 +58,24 @@
 </head>
 <body class="min-h-screen text-slate-100 selection:bg-indigo-500 selection:text-white">
 
-  <!-- APP LOCK / SHUTDOWN SCREEN -->
+  <!-- APP SHUTDOWN / LOCK SCREEN -->
   <div id="appLockOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass-panel border-rose-500/40 max-w-md w-full p-8 rounded-[2.5rem] text-center space-y-4 glow-rose my-auto">
       <div class="w-16 h-16 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-3xl">
-        <i class="fa-solid fa-lock"></i>
+        <i class="fa-solid fa-power-off"></i>
       </div>
-      <h2 class="text-xl font-black text-white">App Locked by AI / Admin</h2>
-      <p id="lockByDisplay" class="text-[11px] font-mono uppercase text-rose-400 font-bold">Authority: AI ADMIN</p>
+      <h2 class="text-xl font-black text-white">App Shutdown Active</h2>
+      <p id="lockByDisplay" class="text-[11px] font-mono uppercase text-rose-400 font-bold">Authority: ADMIN WINDOW</p>
+      <div class="bg-slate-950 border border-amber-500/40 rounded-2xl p-3.5 text-center space-y-1">
+        <p class="text-[10px] font-black uppercase text-amber-400">Shutdown Key</p>
+        <p id="shutdownKeyShowDisplay" class="text-sm font-mono font-black text-amber-300 tracking-wider">1AM-UNLOCK-KEY</p>
+      </div>
       <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-left space-y-1">
-        <p class="text-[10px] font-black uppercase text-slate-400">Reason</p>
+        <p class="text-[10px] font-black uppercase text-slate-400">Shutdown Reason</p>
         <p id="lockReasonDisplay" class="text-xs font-bold text-slate-200">-</p>
       </div>
 
-      <!-- URGENT UNLOCK BY ADMIN ID (ANY TIME) -->
+      <!-- URGENT UNLOCK BY ADMIN ID -->
       <div class="bg-slate-950 border border-cyan-500/30 rounded-2xl p-4 text-left space-y-2">
         <p class="text-[10px] font-black uppercase text-cyan-400"><i class="fa-solid fa-bolt mr-1"></i>Urgent Unlock (Admin ID)</p>
         <input type="text" id="urgentUnlockAdminIdInput" placeholder="Enter your Admin ID..."
@@ -80,35 +84,35 @@
         <button type="button" onclick="urgentUnlockWithAdminId()" class="liquid-btn glow-cyan w-full py-2.5 rounded-xl text-xs font-black text-cyan-300">Urgent Unlock with Admin ID</button>
       </div>
 
-      <!-- 1 AM UNLOCK CODE -->
+      <!-- SHUTDOWN UNLOCK KEY -->
       <div class="bg-slate-950 border border-amber-500/30 rounded-2xl p-4 text-left space-y-2">
-        <p class="text-[10px] font-black uppercase text-amber-400">Admin Unlock Key: <span class="font-mono text-white">1AM-UNLOCK-KEY</span></p>
-        <input type="text" id="unlockCodeInput" placeholder="Enter Unlock Key..."
+        <p class="text-[10px] font-black uppercase text-amber-400">Restore App Using Shutdown Key</p>
+        <input type="text" id="unlockCodeInput" placeholder="Enter Shutdown Key..."
           onkeydown="if(event.key==='Enter') unlockAppWith1AmCode()"
           class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-white uppercase">
-        <button type="button" onclick="unlockAppWith1AmCode()" class="liquid-btn glow-amber w-full py-2.5 rounded-xl text-xs font-black text-amber-300">Unlock with Key</button>
+        <button type="button" onclick="unlockAppWith1AmCode()" class="liquid-btn glow-amber w-full py-2.5 rounded-xl text-xs font-black text-amber-300">Restore App with Key</button>
       </div>
 
       <p id="unlockErrorMsg" class="text-[11px] text-rose-400 font-bold hidden"></p>
     </div>
   </div>
 
-  <!-- LOGIN SECTION (EMPLOYEE ID ONLY + QR + REQUESTS + AI ADMIN) -->
+  <!-- STAFF LOGIN WINDOW -->
   <div id="loginSection" class="min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950 via-[#080810] to-purple-950">
     <div class="glass-panel w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl border border-indigo-500/20">
       <div class="text-center mb-8">
         <div class="w-20 h-20 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-4 text-white text-3xl font-black glow-purple">
           <i class="fa-solid fa-house-user"></i>
         </div>
-        <h1 class="text-2xl font-black text-white">Work Management</h1>
-        <p class="text-slate-400 text-xs mt-1 font-semibold">Enter Employee ID or Scan ID Card QR</p>
+        <h1 class="text-2xl font-black text-white">Staff Work Portal</h1>
+        <p class="text-slate-400 text-xs mt-1 font-semibold">Enter Staff ID or Scan ID Card QR</p>
         <p id="dbSyncStatus" class="text-[10px] font-mono text-slate-400 mt-1">Connecting to Firebase...</p>
       </div>
 
       <div class="space-y-4">
         <div>
-          <label class="block text-[11px] font-black uppercase tracking-wider text-indigo-400 mb-1.5">Employee ID</label>
-          <input type="text" id="empIdInput" placeholder="Enter your Employee ID..."
+          <label class="block text-[11px] font-black uppercase tracking-wider text-indigo-400 mb-1.5">Staff Employee ID</label>
+          <input type="text" id="empIdInput" placeholder="Enter your Staff ID..."
             onkeydown="if(event.key==='Enter') handleLogin()"
             class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-slate-800 focus:outline-none focus:border-indigo-500 font-mono font-bold text-slate-100 text-sm uppercase">
         </div>
@@ -116,11 +120,11 @@
         <div class="flex flex-col gap-3">
           <button type="button" onclick="handleLogin()" class="liquid-btn glow-blue w-full py-4 rounded-2xl text-white font-black text-xs flex items-center justify-center space-x-2">
             <i class="fa-solid fa-key text-blue-400"></i>
-            <span>Login Portal</span>
+            <span>Staff Login</span>
           </button>
           <button type="button" onclick="openQrScanner('login')" class="liquid-btn glow-cyan w-full py-4 rounded-2xl text-cyan-400 font-black text-xs flex items-center justify-center space-x-2">
             <i class="fa-solid fa-qrcode"></i>
-            <span>Scan ID QR</span>
+            <span>Scan Staff ID QR</span>
           </button>
         </div>
 
@@ -128,17 +132,71 @@
       </div>
 
       <div class="mt-8 border-t border-slate-800/80 pt-6 text-center space-y-3">
-        <p class="text-xs text-slate-400 font-medium">Need a new account, profile update, or AI Admin?</p>
+        <p class="text-xs text-slate-400 font-medium">Need a staff account or separate Admin Window?</p>
         <div class="flex flex-col sm:flex-row gap-2 justify-center">
           <button type="button" onclick="openUserRequestModal()" class="liquid-btn glow-cyan px-4 py-3 rounded-2xl text-cyan-400 text-xs font-black inline-flex items-center justify-center space-x-2">
             <i class="fa-solid fa-user-plus mr-1"></i>
-            <span>Request Account / Update</span>
+            <span>Request Staff Account</span>
           </button>
-          <button type="button" onclick="openModal('createAdminModal')" class="liquid-btn glow-amber px-4 py-3 rounded-2xl text-amber-400 text-xs font-black inline-flex items-center justify-center space-x-2">
-            <i class="fa-solid fa-robot mr-1"></i>
-            <span>1 AM AI Admin</span>
+          <button type="button" onclick="openAdminLoginWindow()" class="liquid-btn glow-amber px-4 py-3 rounded-2xl text-amber-300 text-xs font-black inline-flex items-center justify-center space-x-2">
+            <i class="fa-solid fa-shield-halved mr-1"></i>
+            <span>Admin Window</span>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEPARATE ADMIN WINDOW (LOGIN + SINGLE-CODE ADMIN CREATE + SHUTDOWN KEY) -->
+  <div id="adminLoginWindow" class="hidden min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-950/60 via-[#080810] to-rose-950/40">
+    <div class="glass-panel w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl border border-amber-500/30 space-y-5 glow-amber">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-300">Dedicated Admin Window</span>
+        <button type="button" onclick="closeAdminLoginWindow()" class="liquid-btn px-3 py-1.5 rounded-xl text-xs font-black text-slate-300">
+          <i class="fa-solid fa-arrow-left mr-1"></i>Staff Window
+        </button>
+      </div>
+
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 bg-gradient-to-tr from-amber-500 to-rose-600 rounded-3xl flex items-center justify-center mx-auto text-white text-2xl font-black glow-amber">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <h2 class="text-2xl font-black text-white">Admin Control Window</h2>
+        <p class="text-slate-400 text-xs font-semibold">Admin accounts are created & accessed exclusively here.</p>
+      </div>
+
+      <div class="bg-slate-950 border border-amber-500/30 rounded-2xl p-3.5 text-center space-y-1">
+        <p class="text-[10px] font-black uppercase text-amber-400">Exclusive Admin Account Code</p>
+        <p class="text-sm font-mono font-black text-amber-300">1AM-ADMIN-KEY</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[10px] font-black uppercase tracking-wider text-amber-400 mb-1">Admin ID</label>
+          <input type="text" id="adminWindowIdInput" placeholder="Enter Admin ID (e.g. ADMIN01)..."
+            onkeydown="if(event.key==='Enter') handleAdminWindowLogin()"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 font-mono font-bold text-white text-xs uppercase">
+        </div>
+        <div>
+          <label class="block text-[10px] font-black uppercase tracking-wider text-amber-400 mb-1">Admin Access Code</label>
+          <input type="text" id="adminWindowKeyInput" value="1AM-ADMIN-KEY" placeholder="1AM-ADMIN-KEY"
+            onkeydown="if(event.key==='Enter') handleAdminWindowLogin()"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 font-mono font-bold text-amber-300 text-xs uppercase">
+        </div>
+        <button type="button" onclick="handleAdminWindowLogin()" class="liquid-btn glow-amber w-full py-3.5 rounded-2xl text-amber-200 font-black text-xs flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Enter Admin Dashboard</span>
+        </button>
+        <p id="adminWindowError" class="text-rose-400 text-xs text-center hidden font-bold bg-rose-950/40 p-2.5 rounded-xl border border-rose-500/30"></p>
+      </div>
+
+      <div class="border-t border-slate-800 pt-4 space-y-2 text-center">
+        <button type="button" onclick="openModal('createAdminModal')" class="liquid-btn glow-purple w-full py-3 rounded-2xl text-purple-300 text-xs font-black">
+          <i class="fa-solid fa-user-shield mr-1.5"></i>Create / Restore Admin Account
+        </button>
+        <button type="button" onclick="shutdownAppFromAdminWindow()" class="liquid-btn glow-rose w-full py-2.5 rounded-2xl text-rose-300 text-xs font-black">
+          <i class="fa-solid fa-power-off mr-1.5"></i>Shutdown App Now
+        </button>
       </div>
     </div>
   </div>
@@ -175,13 +233,14 @@
           <div class="truncate">
             <h2 id="userNameDisplay" class="font-black text-white text-sm truncate">User Name</h2>
             <span id="userRoleBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 font-black uppercase">Staff</span>
+            <p id="liveClockBadge" class="text-[10px] font-mono text-slate-400 mt-0.5">--:--:--</p>
           </div>
         </div>
 
         <div id="verticalNavGroup" class="space-y-2">
           <!-- ADMIN VERTICAL BUTTONS -->
           <div id="adminNavButtons" class="space-y-2 hidden">
-            <p class="text-[10px] font-black uppercase tracking-wider text-slate-500 px-3">Admin Sections</p>
+            <p class="text-[10px] font-black uppercase tracking-wider text-slate-500 px-3">Admin Window Sections</p>
             <button type="button" id="navBtn-overview" onclick="switchMainTab('overview')" class="liquid-btn glow-purple active-tab w-full p-3 rounded-2xl flex items-center space-x-3 text-left">
               <i class="fa-solid fa-chart-pie text-indigo-400 w-5"></i>
               <span class="text-xs font-black text-white">Dashboard Overview</span>
@@ -204,7 +263,7 @@
             </button>
             <button type="button" id="navBtn-directory" onclick="switchMainTab('directory')" class="liquid-btn glow-emerald w-full p-3 rounded-2xl flex items-center space-x-3 text-left">
               <i class="fa-solid fa-users text-emerald-400 w-5"></i>
-              <span class="text-xs font-black text-white">Team, Attendance & Bans</span>
+              <span class="text-xs font-black text-white">Team, Points & Bans</span>
             </button>
             <button type="button" id="navBtn-transfer" onclick="switchMainTab('transfer')" class="liquid-btn glow-amber w-full p-3 rounded-2xl flex items-center space-x-3 text-left">
               <i class="fa-solid fa-right-left text-amber-400 w-5"></i>
@@ -291,14 +350,26 @@
             </div>
           </div>
 
-          <!-- AUTONOMOUS AI ADMIN CONTROLLER, APP LOCK & GEOFENCE -->
+          <!-- QUICK BONUS BAR -->
+          <div class="glass-panel rounded-3xl p-5 space-y-3 glow-emerald border border-emerald-500/20">
+            <h3 class="text-xs font-black text-emerald-400 uppercase tracking-widest">
+              <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Quick Reward Bonus
+            </h3>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="bonusEmpSelect" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-white"></select>
+              <button type="button" onclick="giveQuickBonus(10)" class="liquid-btn glow-emerald px-4 py-2.5 rounded-xl text-xs font-black text-emerald-300">+10 Bonus Pts</button>
+              <button type="button" onclick="giveQuickBonus(25)" class="liquid-btn glow-amber px-4 py-2.5 rounded-xl text-xs font-black text-amber-300">+25 Star Pts</button>
+            </div>
+          </div>
+
+          <!-- AUTONOMOUS AI ADMIN CONTROLLER, APP SHUTDOWN & GEOFENCE -->
           <div class="glass-panel rounded-3xl p-6 space-y-5 glow-purple border border-indigo-500/30">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
               <div>
                 <h3 class="text-xs font-black text-indigo-300 uppercase tracking-widest">
                   <i class="fa-solid fa-robot mr-2 text-cyan-400"></i>Autonomous AI Admin Controller
                 </h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">AI handles leaves, duties, notices, transfers & app lock autonomously.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">AI handles leaves, duties, notices, transfers & app shutdown autonomously.</p>
               </div>
               <div class="flex items-center gap-2">
                 <span id="aiModeBadge" class="px-3 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">AI Auto: ON</span>
@@ -316,22 +387,23 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="aiPromptInput" placeholder="Give AI an admin directive (leaves, tasks, notice, transfer, lock app)..."
+              <input type="text" id="aiPromptInput" placeholder="Give AI an admin directive (leaves, tasks, notice, transfer, shutdown app)..."
                 onkeydown="if(event.key==='Enter') runAiDirective()"
                 class="flex-1 px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-semibold text-white">
               <button type="button" onclick="runAiDirective()" class="liquid-btn glow-purple px-5 py-3 rounded-2xl text-xs font-black text-white">Ask AI Admin</button>
             </div>
 
-            <!-- APP LOCK / SHUTDOWN CONTROLS -->
+            <!-- APP SHUTDOWN CONTROLS & KEY -->
             <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[11px] font-black uppercase text-rose-400"><i class="fa-solid fa-lock mr-1.5"></i>App Shutdown / Lock Switch</span>
-                <span id="adminAppLockBadge" class="text-[11px] font-mono font-bold text-emerald-400">UNLOCKED</span>
+                <span class="text-[11px] font-black uppercase text-rose-400"><i class="fa-solid fa-power-off mr-1.5"></i>App Shutdown Switch</span>
+                <span id="adminAppLockBadge" class="text-[11px] font-mono font-bold text-emerald-400">ONLINE</span>
               </div>
+              <p class="text-[11px] font-mono text-amber-300">Shutdown Key: <strong id="adminPanelShutdownKey">1AM-UNLOCK-KEY</strong></p>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input type="text" id="lockReasonInput" placeholder="Reason to lock app..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-white">
-                <button type="button" onclick="lockAppNow('AI ADMIN')" class="liquid-btn glow-rose px-4 py-2 rounded-xl text-xs font-black text-rose-400">Lock App</button>
-                <button type="button" onclick="promptUnlockWith1Am()" class="liquid-btn glow-emerald px-4 py-2 rounded-xl text-xs font-black text-emerald-400">Unlock with Key</button>
+                <input type="text" id="lockReasonInput" placeholder="Reason to shutdown app..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-white">
+                <button type="button" onclick="lockAppNow('AI ADMIN')" class="liquid-btn glow-rose px-4 py-2 rounded-xl text-xs font-black text-rose-400">Shutdown App</button>
+                <button type="button" onclick="promptUnlockWith1Am()" class="liquid-btn glow-emerald px-4 py-2 rounded-xl text-xs font-black text-emerald-400">Restore with Key</button>
               </div>
             </div>
 
@@ -366,7 +438,7 @@
 
           <!-- LEADERBOARD -->
           <div class="glass-panel rounded-3xl p-6 space-y-4 glow-amber">
-            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest"><i class="fa-solid fa-trophy mr-2"></i>Staff Points & Attendance Leaderboard</h3>
+            <h3 class="text-xs font-black text-amber-400 uppercase tracking-widest"><i class="fa-solid fa-trophy mr-2"></i>Staff Points, Streaks & Leaderboard</h3>
             <div id="adminLeaderboardList" class="flex flex-col gap-3"></div>
           </div>
 
@@ -530,7 +602,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <input type="date" id="adminAttDateInput" onchange="renderAdminDashboard()" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-bold text-white">
               <button type="button" onclick="openModal('addEmpModal')" class="liquid-btn glow-emerald px-4 py-2 rounded-xl text-xs font-black text-emerald-400">+ Add Employee</button>
-              <button type="button" onclick="openModal('createAdminModal')" class="liquid-btn glow-amber px-4 py-2 rounded-xl text-xs font-black text-amber-400">+ AI Admin</button>
+              <button type="button" onclick="openModal('createAdminModal')" class="liquid-btn glow-amber px-4 py-2 rounded-xl text-xs font-black text-amber-400">+ Admin Account</button>
             </div>
           </div>
           <div class="overflow-x-auto">
@@ -539,6 +611,7 @@
                 <tr>
                   <th class="p-3">ID</th>
                   <th class="p-3">Name</th>
+                  <th class="p-3">Streak</th>
                   <th class="p-3">Points</th>
                   <th class="p-3">Date Status</th>
                   <th class="p-3">Mark P / A / L</th>
@@ -570,9 +643,12 @@
               <h3 class="text-xs font-black text-emerald-400 uppercase tracking-widest"><i class="fa-solid fa-user-check mr-2"></i>QR & Daily Attendance (10m Radius)</h3>
               <p id="staffZoneNote" class="text-[11px] font-mono text-slate-400 mt-0.5">Attendance requires being within 10m of work zone.</p>
             </div>
-            <button type="button" onclick="sendUrgentSosAlert()" class="liquid-btn glow-rose px-4 py-2 rounded-xl text-xs font-black text-rose-400">
-              <i class="fa-solid fa-bell mr-1"></i> Urgent Help / SOS
-            </button>
+            <div class="flex items-center gap-2">
+              <span id="staffStreakBadge" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-black">0d Streak</span>
+              <button type="button" onclick="sendUrgentSosAlert()" class="liquid-btn glow-rose px-4 py-2 rounded-xl text-xs font-black text-rose-400">
+                <i class="fa-solid fa-bell mr-1"></i> Urgent Help / SOS
+              </button>
+            </div>
           </div>
 
           <div id="attendanceActionButtons" class="flex flex-col sm:flex-row flex-wrap gap-3">
@@ -686,17 +762,17 @@
     </div>
   </div>
 
-  <!-- AI ADMIN ACCOUNT CREATION MODAL -->
+  <!-- ADMIN ACCOUNT CREATION MODAL (SINGLE CODE) -->
   <div id="createAdminModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel border-amber-500/30 max-w-md w-full p-6 rounded-[2.5rem] space-y-4 glow-amber">
-      <h3 class="text-sm font-black text-amber-400 uppercase"><i class="fa-solid fa-robot mr-1.5"></i>Create AI Admin Account</h3>
-      <p class="text-[11px] text-slate-400">Admin Setup Key: <span class="font-mono font-bold text-amber-300">1AM-ADMIN-KEY</span></p>
-      <input type="text" id="adminCreateCodeInput" value="1AM-ADMIN-KEY" placeholder="Admin Setup Key..." class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-amber-300 uppercase">
+      <h3 class="text-sm font-black text-amber-400 uppercase"><i class="fa-solid fa-user-shield mr-1.5"></i>Create / Restore Admin Account</h3>
+      <p class="text-[11px] text-slate-400">Single Admin Code: <span class="font-mono font-bold text-amber-300">1AM-ADMIN-KEY</span></p>
+      <input type="text" id="adminCreateCodeInput" value="1AM-ADMIN-KEY" placeholder="1AM-ADMIN-KEY" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-amber-300 uppercase">
       <input type="text" id="newAdminIdInput" placeholder="Admin ID (e.g. ADMIN01)" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-white uppercase">
-      <input type="text" id="newAdminNameInput" placeholder="AI Admin Name" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-semibold text-white">
+      <input type="text" id="newAdminNameInput" placeholder="Admin Name" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-semibold text-white">
       <p id="createAdminError" class="text-xs text-rose-400 font-bold hidden"></p>
       <div class="flex gap-3">
-        <button type="button" onclick="createAdminWith1AmCode()" class="liquid-btn glow-amber flex-1 py-3 rounded-2xl text-xs font-black text-amber-300">Create AI Admin</button>
+        <button type="button" onclick="createAdminWith1AmCode()" class="liquid-btn glow-amber flex-1 py-3 rounded-2xl text-xs font-black text-amber-300">Save Admin</button>
         <button type="button" onclick="closeModal('createAdminModal')" class="liquid-btn px-4 py-3 rounded-2xl text-xs font-bold text-slate-300">Cancel</button>
       </div>
     </div>
@@ -732,7 +808,7 @@
   <!-- USER ACCOUNT / UPDATE REQUEST MODAL -->
   <div id="userRequestModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel border-cyan-500/30 max-w-md w-full p-6 rounded-[2.5rem] space-y-4 glow-cyan">
-      <h3 class="text-sm font-black text-cyan-400 uppercase">Request New Account / Profile Update</h3>
+      <h3 class="text-sm font-black text-cyan-400 uppercase">Request Staff Account / Update</h3>
       <input type="text" id="reqEmpName" placeholder="Your Full Name" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-semibold text-white">
       <input type="text" id="reqEmpId" placeholder="Employee ID" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-white uppercase">
       <input type="text" id="reqEmpRole" placeholder="Role" class="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-semibold text-white">
@@ -751,9 +827,9 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // ================= CONFIG (ADMIN KEYS + GEOFENCE + GEMINI) =================
-    const ONE_AM_CREATE_ADMIN_CODE = "1AM-ADMIN-KEY";
-    const ONE_AM_UNLOCK_APP_CODE = "1AM-UNLOCK-KEY";
+    // ================= CONFIG =================
+    const SINGLE_ADMIN_CODE = "1AM-ADMIN-KEY";
+    const APP_SHUTDOWN_KEY = "1AM-UNLOCK-KEY";
     const ATTENDANCE_RADIUS_METERS = 10;
     const DUTY_SUBMIT_RADIUS_METERS = 5;
     const GEMINI_MODEL = "gemini-4-hydrogen";
@@ -777,7 +853,7 @@
       appLock: {
         isLocked: false,
         reason: "",
-        lockedBy: "AI ADMIN"
+        lockedBy: "ADMIN WINDOW"
       },
       zoneGps: {
         lat: null,
@@ -814,13 +890,23 @@
       return `${y}-${m}-${d}`;
     }
 
-    function isOneAmWindow() {
-      return true;
-    }
-
     function getSafePoints(emp) {
       const n = Number(emp && emp.points);
       return Number.isFinite(n) ? n : 0;
+    }
+
+    function getStaffStreakDays(empId) {
+      const dates = Object.keys(portalState.attendance || {}).sort().reverse();
+      let streak = 0;
+      for (const dKey of dates) {
+        const st = portalState.attendance[dKey] && portalState.attendance[dKey][empId] && portalState.attendance[dKey][empId].status;
+        if (st === "Present" || st === "Half-Day") {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
     }
 
     function openModal(id) {
@@ -831,6 +917,19 @@
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
+    }
+
+    function openAdminLoginWindow() {
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("banSection").classList.add("hidden");
+      document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("adminLoginWindow").classList.remove("hidden");
+      document.getElementById("adminWindowError").classList.add("hidden");
+    }
+
+    function closeAdminLoginWindow() {
+      document.getElementById("adminLoginWindow").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
     }
 
     function setDbStatus(msg, isError = false) {
@@ -871,7 +970,7 @@
     async function checkZoneRadius(maxMeters, actionName) {
       const z = portalState.zoneGps;
       if (typeof z.lat !== "number" || typeof z.lng !== "number") {
-        alert("Work zone GPS is not set yet. AI Admin must save the zone location first.");
+        alert("Work zone GPS is not set yet. Admin must save the zone location first.");
         return false;
       }
       try {
@@ -888,11 +987,13 @@
       }
     }
 
-    function appendAiLog(text) {
+    async function appendAiLog(text) {
       const line = `[${new Date().toLocaleTimeString()}] ${text}`;
       const list = Array.isArray(portalState.aiConfig.logs) ? portalState.aiConfig.logs.slice(-29) : [];
       list.unshift(line);
-      db.ref("portal/hw_ai_config/logs").set(list);
+      try {
+        await db.ref("portal/hw_ai_config/logs").set(list);
+      } catch (e) {}
     }
 
     // ================= REALTIME LISTENERS =================
@@ -911,7 +1012,7 @@
         portalState.employees = snap.val() || {};
         if (currentUser) {
           if (!portalState.employees[currentUser.id]) {
-            alert("This account has been deleted by Admin.");
+            alert("This account has been deleted.");
             currentUser = null;
             currentSessionId = null;
             localStorage.removeItem("hw_session_data");
@@ -975,7 +1076,7 @@
         portalState.appLock = {
           isLocked: Boolean(val.isLocked),
           reason: val.reason || "",
-          lockedBy: val.lockedBy || "AI ADMIN"
+          lockedBy: val.lockedBy || "ADMIN WINDOW"
         };
         renderAppLock();
       });
@@ -1005,21 +1106,31 @@
       });
     }
 
-    // ================= APP LOCK & URGENT UNLOCK =================
-    function lockAppNow(lockedBy = "AI ADMIN") {
+    // ================= APP SHUTDOWN & UNLOCK =================
+    async function lockAppNow(lockedBy = "ADMIN WINDOW", customReason = "") {
       const reasonEl = document.getElementById("lockReasonInput");
-      const reason = (reasonEl && reasonEl.value.trim()) || "Locked by AI Admin";
-      db.ref("portal/hw_app_lock").set({
-        isLocked: true,
-        reason,
-        lockedBy,
-        lockedAt: Date.now()
-      });
-      appendAiLog(`App LOCKED (${lockedBy}): ${reason}`);
-      if (reasonEl) reasonEl.value = "";
+      const reason = customReason || (reasonEl && reasonEl.value.trim()) || "Shutdown by Admin";
+      try {
+        await db.ref("portal/hw_app_lock").set({
+          isLocked: true,
+          reason,
+          lockedBy,
+          shutdownKey: APP_SHUTDOWN_KEY,
+          lockedAt: Date.now()
+        });
+        await appendAiLog(`App SHUTDOWN (${lockedBy}): ${reason} | Key: ${APP_SHUTDOWN_KEY}`);
+        if (reasonEl) reasonEl.value = "";
+      } catch (err) {
+        alert("Shutdown failed: " + err.message);
+      }
     }
 
-    function urgentUnlockWithAdminId() {
+    async function shutdownAppFromAdminWindow() {
+      const idVal = (document.getElementById("adminWindowIdInput").value || "").trim().toUpperCase();
+      await lockAppNow(idVal ? `ADMIN (${idVal})` : "ADMIN WINDOW", "Shutdown triggered from Admin Window");
+    }
+
+    async function urgentUnlockWithAdminId() {
       const input = document.getElementById("urgentUnlockAdminIdInput");
       const err = document.getElementById("unlockErrorMsg");
       const adminId = (input.value || "").trim().toUpperCase();
@@ -1031,87 +1142,83 @@
         return;
       }
 
-      const verifyAndUnlock = (emp) => {
-        if (!emp || !emp.isAdmin) {
-          err.textContent = `ID "${adminId}" is not a valid Admin account.`;
-          err.classList.remove("hidden");
-          return;
-        }
-        if (emp.bannedUntil && emp.bannedUntil > Date.now()) {
-          err.textContent = `Admin ID "${adminId}" is suspended.`;
-          err.classList.remove("hidden");
-          return;
-        }
-        input.value = "";
-        db.ref("portal/hw_app_lock").set({
-          isLocked: false,
-          reason: "",
-          lockedBy: adminId,
-          unlockedAt: Date.now()
-        });
-        appendAiLog(`App URGENT UNLOCKED by Admin ID: ${adminId} (${emp.name || "Admin"}).`);
-      };
-
-      if (portalState.employees[adminId]) {
-        verifyAndUnlock(portalState.employees[adminId]);
-      } else {
-        db.ref(`portal/hw_employees/${adminId}`).once("value", (snap) => {
-          verifyAndUnlock(snap.val());
-        });
-      }
-    }
-
-    function promptUnlockWith1Am() {
-      const code = prompt("Enter Admin Unlock Key (1AM-UNLOCK-KEY):");
-      if (!code) return;
-      if (code.trim().toUpperCase() !== ONE_AM_UNLOCK_APP_CODE) {
-        alert("Invalid Unlock Key.");
+      const snap = await db.ref(`portal/hw_employees/${adminId}`).once("value");
+      const emp = snap.val() || portalState.employees[adminId];
+      if (!emp || !emp.isAdmin) {
+        err.textContent = `ID "${adminId}" is not a valid Admin account.`;
+        err.classList.remove("hidden");
         return;
       }
-      db.ref("portal/hw_app_lock").set({
+      if (emp.bannedUntil && emp.bannedUntil > Date.now()) {
+        err.textContent = `Admin ID "${adminId}" is suspended.`;
+        err.classList.remove("hidden");
+        return;
+      }
+
+      input.value = "";
+      await db.ref("portal/hw_app_lock").set({
         isLocked: false,
         reason: "",
-        lockedBy: "AI ADMIN",
+        lockedBy: adminId,
         unlockedAt: Date.now()
       });
-      appendAiLog("App UNLOCKED using Unlock Key.");
+      await appendAiLog(`App RESTORED by Admin ID: ${adminId} (${emp.name || "Admin"}).`);
     }
 
-    function unlockAppWith1AmCode() {
+    async function promptUnlockWith1Am() {
+      const code = prompt(`Enter Shutdown Key (${APP_SHUTDOWN_KEY}):`);
+      if (!code) return;
+      if (code.trim().toUpperCase() !== APP_SHUTDOWN_KEY) {
+        alert("Invalid Shutdown Key.");
+        return;
+      }
+      await db.ref("portal/hw_app_lock").set({
+        isLocked: false,
+        reason: "",
+        lockedBy: "ADMIN WINDOW",
+        unlockedAt: Date.now()
+      });
+      await appendAiLog("App RESTORED using Shutdown Key.");
+    }
+
+    async function unlockAppWith1AmCode() {
       const input = document.getElementById("unlockCodeInput");
       const err = document.getElementById("unlockErrorMsg");
       const code = (input.value || "").trim().toUpperCase();
-      if (code !== ONE_AM_UNLOCK_APP_CODE) {
-        err.textContent = "Invalid Unlock Key.";
+      if (code !== APP_SHUTDOWN_KEY) {
+        err.textContent = "Invalid Shutdown Key.";
         err.classList.remove("hidden");
         return;
       }
       err.classList.add("hidden");
       input.value = "";
-      db.ref("portal/hw_app_lock").set({
+      await db.ref("portal/hw_app_lock").set({
         isLocked: false,
         reason: "",
-        lockedBy: "AI ADMIN",
+        lockedBy: "ADMIN WINDOW",
         unlockedAt: Date.now()
       });
-      appendAiLog("App UNLOCKED via Unlock Key.");
+      await appendAiLog("App RESTORED via Shutdown Key.");
     }
 
     function renderAppLock() {
       const overlay = document.getElementById("appLockOverlay");
       const adminBadge = document.getElementById("adminAppLockBadge");
+      const keyShow = document.getElementById("shutdownKeyShowDisplay");
+      if (keyShow) keyShow.textContent = APP_SHUTDOWN_KEY;
+
       if (portalState.appLock.isLocked) {
-        document.getElementById("lockByDisplay").textContent = `Authority: ${portalState.appLock.lockedBy || "AI ADMIN"}`;
-        document.getElementById("lockReasonDisplay").textContent = portalState.appLock.reason || "System locked";
+        document.getElementById("lockByDisplay").textContent = `Authority: ${portalState.appLock.lockedBy || "ADMIN WINDOW"}`;
+        document.getElementById("lockReasonDisplay").textContent = portalState.appLock.reason || "Shutdown by Admin";
         overlay.classList.remove("hidden");
         if (adminBadge) {
-          adminBadge.textContent = `LOCKED (${portalState.appLock.reason})`;
+          adminBadge.textContent = `SHUTDOWN (${portalState.appLock.reason})`;
           adminBadge.className = "text-[11px] font-mono font-bold text-rose-400";
         }
       } else {
         overlay.classList.add("hidden");
         if (adminBadge) {
-          adminBadge.textContent = "UNLOCKED";
+          adminBadge.textContent = "ONLINE";
           adminBadge.className = "text-[11px] font-mono font-bold text-emerald-400";
         }
       }
@@ -1158,7 +1265,7 @@
         if (staffNote) staffNote.textContent = `Attendance ≤ ${ATTENDANCE_RADIUS_METERS}m • Duty Submit ≤ ${DUTY_SUBMIT_RADIUS_METERS}m`;
       } else {
         if (statusEl) statusEl.textContent = "Zone GPS not set yet.";
-        if (staffNote) staffNote.textContent = "Waiting for AI Admin zone GPS setup.";
+        if (staffNote) staffNote.textContent = "Waiting for Admin zone GPS setup.";
       }
     }
 
@@ -1233,13 +1340,12 @@
       input.value = "";
       const lower = cmd.toLowerCase();
 
-      if (lower.includes("lock") || lower.includes("band") || lower.includes("stop")) {
-        document.getElementById("lockReasonInput").value = cmd;
-        lockAppNow("AI ADMIN");
+      if (lower.includes("shutdown") || lower.includes("lock") || lower.includes("band") || lower.includes("stop")) {
+        await lockAppNow("AI ADMIN", cmd);
         return;
       }
-      if (lower.includes("unlock")) {
-        promptUnlockWith1Am();
+      if (lower.includes("unlock") || lower.includes("restore")) {
+        await promptUnlockWith1Am();
         return;
       }
       if (lower.includes("leave") || lower.includes("approve")) {
@@ -1249,7 +1355,7 @@
       if (lower.includes("notice")) {
         const noticeText = cmd.replace(/notice/gi, "").trim() || cmd;
         db.ref("portal/hw_announcement").set({ text: noticeText, updatedAt: Date.now() });
-        appendAiLog(`AI posted notice: "${noticeText}"`);
+        await appendAiLog(`AI posted notice: "${noticeText}"`);
         return;
       }
 
@@ -1268,14 +1374,14 @@
           status: "Pending",
           assignedBy: "AI_ADMIN"
         });
-        appendAiLog(`AI assigned duty "${cmd}" to ${target.name} (${target.id}).`);
+        await appendAiLog(`AI assigned duty "${cmd}" to ${target.name} (${target.id}).`);
       }
 
       try {
         const aiReply = await askGeminiAdminModel(cmd);
-        if (aiReply) appendAiLog(`Gemini AI: ${aiReply}`);
+        if (aiReply) await appendAiLog(`Gemini AI: ${aiReply}`);
       } catch (e) {
-        appendAiLog(`AI local execution done (${e.message}).`);
+        await appendAiLog(`AI local execution done (${e.message}).`);
       }
     }
 
@@ -1303,14 +1409,16 @@
       }
     }
 
-    // ================= LOGIN & AI ADMIN CREATION =================
-    function completeLoginWithId(empId) {
+    // ================= SEPARATE ADMIN WINDOW & STAFF LOGIN =================
+    function completeLoginWithId(empId, requireAdminRole = false) {
       const cleanId = (empId || "").trim().toUpperCase();
-      const errEl = document.getElementById("loginError");
+      const errEl = requireAdminRole
+        ? document.getElementById("adminWindowError")
+        : document.getElementById("loginError");
       errEl.classList.add("hidden");
 
       if (!cleanId) {
-        errEl.textContent = "Please enter an Employee ID.";
+        errEl.textContent = requireAdminRole ? "Please enter an Admin ID." : "Please enter a Staff ID.";
         errEl.classList.remove("hidden");
         return;
       }
@@ -1318,6 +1426,18 @@
       const emp = portalState.employees[cleanId];
       if (!emp) {
         errEl.textContent = `Account "${cleanId}" does not exist.`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (requireAdminRole && !emp.isAdmin) {
+        errEl.textContent = `"${cleanId}" is a Staff account. Use Staff Window to login.`;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (!requireAdminRole && emp.isAdmin) {
+        errEl.textContent = `Admin accounts must use the separate Admin Window.`;
         errEl.classList.remove("hidden");
         return;
       }
@@ -1341,9 +1461,31 @@
       enterDashboard(emp);
     }
 
-    function handleLogin(scannedId = null) {
+    async function handleAdminWindowLogin() {
+      const adminId = (document.getElementById("adminWindowIdInput").value || "").trim().toUpperCase();
+      const key = (document.getElementById("adminWindowKeyInput").value || "").trim().toUpperCase();
+      const errEl = document.getElementById("adminWindowError");
+      errEl.classList.add("hidden");
+
+      if (key !== SINGLE_ADMIN_CODE) {
+        errEl.textContent = "Invalid Admin Access Code.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const snap = await db.ref(`portal/hw_employees/${adminId}`).once("value");
+      if (snap.exists()) {
+        portalState.employees[adminId] = snap.val();
+        completeLoginWithId(adminId, true);
+      } else {
+        errEl.textContent = `Admin ID "${adminId}" not found. Click "Create / Restore Admin Account" below.`;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    async function handleLogin(scannedId = null) {
       if (scannedId) {
-        completeLoginWithId(scannedId);
+        completeLoginWithId(scannedId, false);
         return;
       }
       const raw = document.getElementById("empIdInput").value;
@@ -1351,32 +1493,33 @@
       const errEl = document.getElementById("loginError");
 
       if (portalState.employees[cleanId]) {
-        completeLoginWithId(cleanId);
+        completeLoginWithId(cleanId, false);
         return;
       }
 
-      db.ref(`portal/hw_employees/${cleanId}`).once("value", (snap) => {
+      try {
+        const snap = await db.ref(`portal/hw_employees/${cleanId}`).once("value");
         if (snap.exists()) {
           portalState.employees[cleanId] = snap.val();
-          completeLoginWithId(cleanId);
+          completeLoginWithId(cleanId, false);
         } else {
           errEl.textContent = `Account "${cleanId}" does not exist.`;
           errEl.classList.remove("hidden");
         }
-      }, () => {
-        completeLoginWithId(cleanId);
-      });
+      } catch (e) {
+        completeLoginWithId(cleanId, false);
+      }
     }
 
-    function createAdminWith1AmCode() {
+    async function createAdminWith1AmCode() {
       const code = (document.getElementById("adminCreateCodeInput").value || "").trim().toUpperCase();
       const adminId = (document.getElementById("newAdminIdInput").value || "").trim().toUpperCase();
-      const adminName = (document.getElementById("newAdminNameInput").value || "").trim() || "AI Admin";
+      const adminName = (document.getElementById("newAdminNameInput").value || "").trim() || "Admin";
       const errEl = document.getElementById("createAdminError");
       errEl.classList.add("hidden");
 
-      if (code !== ONE_AM_CREATE_ADMIN_CODE) {
-        errEl.textContent = "Invalid Admin Setup Key.";
+      if (code !== SINGLE_ADMIN_CODE) {
+        errEl.textContent = "Invalid Admin Code.";
         errEl.classList.remove("hidden");
         return;
       }
@@ -1386,25 +1529,31 @@
         return;
       }
 
-      db.ref(`portal/hw_employees/${adminId}`).set({
-        id: adminId,
-        name: adminName,
-        role: "AI Admin",
-        isAdmin: true,
-        points: 0,
-        bannedUntil: 0,
-        banReason: ""
-      });
-
-      appendAiLog(`AI Admin created: ${adminName} (${adminId}).`);
-      closeModal("createAdminModal");
-      document.getElementById("newAdminIdInput").value = "";
-      document.getElementById("newAdminNameInput").value = "";
-      alert(`AI Admin account ${adminId} created.`);
+      try {
+        await db.ref(`portal/hw_employees/${adminId}`).set({
+          id: adminId,
+          name: adminName,
+          role: "Admin",
+          isAdmin: true,
+          points: 0,
+          bannedUntil: 0,
+          banReason: ""
+        });
+        await appendAiLog(`Admin account saved: ${adminName} (${adminId}).`);
+        closeModal("createAdminModal");
+        document.getElementById("adminWindowIdInput").value = adminId;
+        document.getElementById("newAdminIdInput").value = "";
+        document.getElementById("newAdminNameInput").value = "";
+        alert(`Admin account ${adminId} is ready in Admin Window.`);
+      } catch (err) {
+        errEl.textContent = "Failed to save admin: " + err.message;
+        errEl.classList.remove("hidden");
+      }
     }
 
     function showBanScreen(emp) {
       document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("adminLoginWindow").classList.add("hidden");
       document.getElementById("dashboardSection").classList.add("hidden");
       document.getElementById("banSection").classList.remove("hidden");
       document.getElementById("banReasonDisplay").textContent = emp.banReason || "Policy violation";
@@ -1415,6 +1564,7 @@
     function goBackToLogin() {
       document.getElementById("dashboardSection").classList.add("hidden");
       document.getElementById("banSection").classList.add("hidden");
+      document.getElementById("adminLoginWindow").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
     }
 
@@ -1430,6 +1580,7 @@
 
     function enterDashboard(emp) {
       document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("adminLoginWindow").classList.add("hidden");
       document.getElementById("banSection").classList.add("hidden");
       document.getElementById("dashboardSection").classList.remove("hidden");
 
@@ -1438,7 +1589,7 @@
       const badge = document.getElementById("userRoleBadge");
 
       if (emp.isAdmin) {
-        badge.textContent = "AI Admin";
+        badge.textContent = "Admin Window";
         document.getElementById("adminNavButtons").classList.remove("hidden");
         document.getElementById("staffNavButtons").classList.add("hidden");
         document.getElementById("adminPanel").classList.remove("hidden");
@@ -1542,7 +1693,7 @@
       document.getElementById("adminLeaderboardList").innerHTML = sorted.length
         ? sorted.map((s, i) => `
           <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex justify-between items-center text-xs">
-            <span class="font-black text-white">#${i + 1} ${s.name} <span class="text-slate-400 font-mono">(${s.id})</span></span>
+            <span class="font-black text-white">#${i + 1} ${s.name} <span class="text-slate-400 font-mono">(${s.id})</span> • <span class="text-cyan-400">${getStaffStreakDays(s.id)}d streak</span></span>
             <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 font-black">${getSafePoints(s)} pts</span>
           </div>
         `).join("")
@@ -1563,12 +1714,17 @@
 
       const assignSel = document.getElementById("assignEmpSelect");
       const qrEmpSel = document.getElementById("qrEmpSelect");
-      if (assignSel) {
-        assignSel.innerHTML = staffOnly.map((s) => `<option value="${s.id}">${s.name} (${s.id})</option>`).join("");
+      const bonusSel = document.getElementById("bonusEmpSelect");
+      const staffOptionsHtml = staffOnly.map((s) => `<option value="${s.id}">${s.name} (${s.id})</option>`).join("");
+      if (assignSel) assignSel.innerHTML = staffOptionsHtml;
+      if (bonusSel) {
+        const prevB = bonusSel.value;
+        bonusSel.innerHTML = staffOptionsHtml;
+        if (prevB) bonusSel.value = prevB;
       }
       if (qrEmpSel) {
         const prev = qrEmpSel.value;
-        qrEmpSel.innerHTML = staffOnly.map((s) => `<option value="${s.id}">${s.name} (${s.id})</option>`).join("");
+        qrEmpSel.innerHTML = staffOptionsHtml;
         if (prev) qrEmpSel.value = prev;
       }
 
@@ -1608,10 +1764,12 @@
         const st = (dayAtt[s.id] && dayAtt[s.id].status) || "-";
         const isBanned = s.bannedUntil && s.bannedUntil > Date.now();
         const pts = getSafePoints(s);
+        const streak = getStaffStreakDays(s.id);
         return `
           <tr>
             <td class="p-3 font-mono font-bold text-cyan-400">${s.id}</td>
             <td class="p-3 font-bold text-white">${s.name} ${isBanned ? '<span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 ml-1">BANNED</span>' : ""}</td>
+            <td class="p-3 font-mono text-xs text-cyan-300">${streak}d</td>
             <td class="p-3">
               <button type="button" onclick="openAdjustPointsModal('${s.id}')" class="liquid-btn px-2.5 py-1 rounded-lg text-[11px] font-black text-amber-400" title="Click to fix/edit points">
                 ${pts} pts <i class="fa-solid fa-pen ml-1 text-[9px]"></i>
@@ -1663,6 +1821,10 @@
       const rec = (portalState.attendance && portalState.attendance[today] && portalState.attendance[today][currentUser.id]) || null;
       const badge = document.getElementById("attBadge");
       const timeEl = document.getElementById("attTimeText");
+      const streakEl = document.getElementById("staffStreakBadge");
+      if (streakEl) {
+        streakEl.textContent = `${getStaffStreakDays(currentUser.id)}d Streak`;
+      }
 
       if (rec) {
         badge.textContent = rec.status;
@@ -1704,6 +1866,20 @@
     }
 
     // ================= ACTIONS =================
+    async function giveQuickBonus(pts) {
+      const sel = document.getElementById("bonusEmpSelect");
+      const empId = sel && sel.value;
+      const emp = portalState.employees[empId];
+      if (!emp) {
+        alert("Select a staff member.");
+        return;
+      }
+      await db.ref(`portal/hw_employees/${empId}/points`).set(
+        firebase.database.ServerValue.increment(pts)
+      );
+      await appendAiLog(`Awarded +${pts} bonus points to ${emp.name} (${empId}).`);
+    }
+
     function assignTask() {
       const empId = document.getElementById("assignEmpSelect").value;
       const title = document.getElementById("taskTitleInput").value.trim();
@@ -1781,51 +1957,83 @@
       openModal("adjustPointsModal");
     }
 
-    function saveAdjustedPoints() {
+    async function saveAdjustedPoints() {
       if (!pointsTargetId) return;
       const val = parseInt(document.getElementById("pointsExactInput").value, 10);
       if (Number.isNaN(val) || val < 0) {
         alert("Enter valid points (0 or more).");
         return;
       }
-      db.ref(`portal/hw_employees/${pointsTargetId}/points`).set(val);
-      appendAiLog(`Points updated for ${pointsTargetId} to ${val} pts.`);
-      closeModal("adjustPointsModal");
-      pointsTargetId = null;
+      try {
+        await db.ref(`portal/hw_employees/${pointsTargetId}/points`).set(val);
+        await appendAiLog(`Points updated for ${pointsTargetId} to ${val} pts.`);
+        closeModal("adjustPointsModal");
+        pointsTargetId = null;
+      } catch (err) {
+        alert("Failed to update points: " + err.message);
+      }
     }
 
-    function deleteStaffAccount(empId) {
+    async function deleteStaffAccount(empId) {
       const emp = portalState.employees[empId];
       if (!emp) return;
       const ok = confirm(`Permanently delete account "${emp.name}" (${emp.id})?`);
       if (!ok) return;
-      db.ref(`portal/hw_employees/${empId}`).remove();
-      db.ref(`portal/hw_sessions/${empId}`).remove();
-      appendAiLog(`Deleted account: ${emp.name} (${empId}).`);
+      try {
+        await db.ref(`portal/hw_employees/${empId}`).remove();
+        await db.ref(`portal/hw_sessions/${empId}`).remove();
+        delete portalState.employees[empId];
+        await appendAiLog(`Deleted account: ${emp.name} (${empId}).`);
+        renderAllViews();
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
     }
 
     function openBanStaffModal(empId) {
       const emp = portalState.employees[empId];
       if (!emp) return;
       banTargetId = empId;
+      document.getElementById("banReasonInput").value = "";
       document.getElementById("banTargetLabel").textContent = `Staff: ${emp.name} (${emp.id})`;
       openModal("banModal");
     }
 
-    function confirmBanUser() {
+    async function confirmBanUser() {
       if (!banTargetId) return;
       const reason = document.getElementById("banReasonInput").value.trim() || "Suspended";
       const hrs = Math.max(1, parseInt(document.getElementById("banHoursInput").value, 10) || 24);
       const bannedUntil = Date.now() + hrs * 60 * 60 * 1000;
-      db.ref(`portal/hw_employees/${banTargetId}`).update({ bannedUntil, banReason: reason });
-      db.ref(`portal/hw_sessions/${banTargetId}`).remove();
-      closeModal("banModal");
-      document.getElementById("banReasonInput").value = "";
-      banTargetId = null;
+      const targetId = banTargetId;
+      try {
+        await db.ref(`portal/hw_employees/${targetId}`).update({ bannedUntil, banReason: reason });
+        await db.ref(`portal/hw_sessions/${targetId}`).remove();
+        if (portalState.employees[targetId]) {
+          portalState.employees[targetId].bannedUntil = bannedUntil;
+          portalState.employees[targetId].banReason = reason;
+        }
+        await appendAiLog(`Banned ${targetId} for ${hrs}h (${reason}).`);
+        closeModal("banModal");
+        document.getElementById("banReasonInput").value = "";
+        banTargetId = null;
+        renderAllViews();
+      } catch (err) {
+        alert("Ban failed: " + err.message);
+      }
     }
 
-    function unbanStaff(empId) {
-      db.ref(`portal/hw_employees/${empId}`).update({ bannedUntil: 0, banReason: "" });
+    async function unbanStaff(empId) {
+      try {
+        await db.ref(`portal/hw_employees/${empId}`).update({ bannedUntil: 0, banReason: "" });
+        if (portalState.employees[empId]) {
+          portalState.employees[empId].bannedUntil = 0;
+          portalState.employees[empId].banReason = "";
+        }
+        await appendAiLog(`Unbanned ${empId}.`);
+        renderAllViews();
+      } catch (err) {
+        alert("Unban failed: " + err.message);
+      }
     }
 
     function transferDuty(taskId) {
@@ -2156,8 +2364,18 @@
       closeModal("qrScannerModal");
     }
 
-    // ================= BOOTSTRAP =================
+    // ================= LIVE CLOCK & BOOTSTRAP =================
+    function startLiveClock() {
+      const updateClock = () => {
+        const el = document.getElementById("liveClockBadge");
+        if (el) el.textContent = new Date().toLocaleTimeString();
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      startLiveClock();
       initRealtimeListeners();
       const saved = localStorage.getItem("hw_session_data");
       if (saved) {
@@ -2165,8 +2383,9 @@
           const parsed = JSON.parse(saved);
           setTimeout(() => {
             if (!currentUser && parsed.empId && portalState.employees[parsed.empId]) {
+              const emp = portalState.employees[parsed.empId];
               currentSessionId = parsed.sessionId;
-              completeLoginWithId(parsed.empId);
+              completeLoginWithId(parsed.empId, Boolean(emp.isAdmin));
             }
           }, 600);
         } catch (e) {}
